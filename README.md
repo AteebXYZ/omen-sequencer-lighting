@@ -52,4 +52,8 @@ You can use wireshark to capture USB packets for your keyboard while in a VM wit
 
 ### Notes 
 * This was only tested on Linux
-* The script should probably work on Windows or Mac though 
+* The script should probably work on Windows or Mac though
+
+## Credits
+Thanks to this repo for the base script that helped me convert Wireshark packets into python arrays
+* https://github.com/ncasaril/omen_sequencer
