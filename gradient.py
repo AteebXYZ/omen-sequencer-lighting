@@ -32,10 +32,9 @@ def run_rainbow_wave(speed=0.1, spread=0.1):
 
     try:
         while True:
-            # 1. Initialize frame
+
             dev.write([0x00] + HEADER0)
 
-            # 2. Build empty RGB buffers
             rgb_buffers = {
                 0x05: [
                     [0x05, i, (0x3C if i < 2 else 0x18), 0x00] + [0x00] * 60
@@ -51,13 +50,10 @@ def run_rainbow_wave(speed=0.1, spread=0.1):
                 ],
             }
 
-            # 3. Calculate color for each column
             for col_idx, key_indices in enumerate(columns):
-                # Calculate Hue (0.0 to 1.0) based on position and time offset
-                # Spread determines how many colors are on screen at once
+
                 hue = (offset + (col_idx * spread)) % 1.0
 
-                # Convert Hue to RGB (Saturation and Value are at 100%)
                 r_f, g_f, b_f = colorsys.hsv_to_rgb(hue, 1.0, 1.0)
                 r, g, b = int(r_f * 255), int(g_f * 255), int(b_f * 255)
 
@@ -68,12 +64,10 @@ def run_rainbow_wave(speed=0.1, spread=0.1):
                     rgb_buffers[0x06][p_idx][b_idx] = g
                     rgb_buffers[0x07][p_idx][b_idx] = b
 
-            # 4. Send the frame
             for ch in [0x05, 0x06, 0x07]:
                 for packet in rgb_buffers[ch]:
                     dev.write([0x00] + packet)
 
-            # 5. Update offset for movement and small delay for smoothness
             offset += speed
             time.sleep(0.01)
 
@@ -84,6 +78,4 @@ def run_rainbow_wave(speed=0.1, spread=0.1):
 
 
 if __name__ == "__main__":
-    # speed: how fast the rainbow moves (0.01 to 0.1)
-    # spread: how stretched the rainbow is (0.05 = wide, 0.2 = compressed)
     run_rainbow_wave(speed=-0.02, spread=0.08)

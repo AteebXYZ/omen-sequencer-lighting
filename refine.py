@@ -104,9 +104,7 @@ def refine_map():
                         break
 
             current_col = sorted(list(set(new_col)))
-            # The loop continues so you can see the results of your change
 
-    # Save to refined file
     with open("keyboard_map_refined.json", "w") as f:
         json.dump({"columns": refined_columns}, f, indent=4)
 
