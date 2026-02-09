@@ -1,0 +1,12 @@
+MANIFEST.in
+setup.py
+omen_sequencer_rgb/__init__.py
+omen_sequencer_rgb/controller.py
+omen_sequencer_rgb/keyboard_coords.json
+omen_sequencer_rgb/keyboard_map_refined.json
+omen_sequencer_rgb.egg-info/PKG-INFO
+omen_sequencer_rgb.egg-info/SOURCES.txt
+omen_sequencer_rgb.egg-info/dependency_links.txt
+omen_sequencer_rgb.egg-info/entry_points.txt
+omen_sequencer_rgb.egg-info/requires.txt
+omen_sequencer_rgb.egg-info/top_level.txt

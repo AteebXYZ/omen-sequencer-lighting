@@ -25,18 +25,30 @@ This will allow you to correct any errors you made while creating the columns. O
 
 </details>
 
-keyboard_animator.py:
+### Installation
+
+```bash
+git clone https://github.com/AteebXYZ/omen-sequencer-lighting
+cd omen-sequencer-rgb
+python -m build --wheel
+sudo python -m installer dist/*.whl
 ```
+
+omen-sequencer-lighting:
+```
+
 HP Omen RGB Modular Controller
 
 options:
   -h, --help                    show this help message and exit
   --interface INTERFACE         Interface number (usually 2)
-  --mode                        {static,scan,rainbow,gradient,raindrop,playback}
+  --mode                        {static,scan,rainbow,wave,raindrop,playback}
   --color COLOR                 Single RGB color for static/scan modes (example: 255,0,0)
   --colors COLORS [COLORS ...]  Gradient colors for gradient mode (example: 255,0,0 0,255,0 0,0,255)
-  --speed SPEED                 Animation speed (default: 0.02)
+  --angle ANGLE                 Direction of animation in degrees (0-360). 0=Right, 90=Down, 180=Left, 270=Up
+  --speed SPEED                 Animation speed (default: 0.01)
   --spread SPREAD               Color spread between columns (default: 0.08)
+  --smoothness SMOOTHNESS       Wave smoothness: 1.0 is smooth, 0.1 is sharp/scan-like (default: 1.0)
   --trail TRAIL                 Raindrop trail length
   --drops DROPS                 Max simultaneous raindrops
   --spawn SPAWN                 Chance of spawning a new drop each frame (0-1)

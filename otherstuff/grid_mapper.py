@@ -109,7 +109,6 @@ def main():
         if cmd == "back":
             i = max(0, i - 1)
 
-            # remove previous placement if it existed
             if i in placed:
                 row, col = placed[i]
                 if row < len(grid) and col < len(grid[row]):
@@ -158,7 +157,6 @@ def main():
         while grid[r] and grid[r][-1] is None:
             grid[r].pop()
 
-    # clean trailing empty rows
     while grid and len(grid[-1]) == 0:
         grid.pop()
 

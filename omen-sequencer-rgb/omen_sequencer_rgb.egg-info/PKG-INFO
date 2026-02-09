@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: omen-sequencer-rgb
+Version: 0.1.0
+Summary: HP Omen Sequencer RGB Controller
+Author: Ateeb Muhammad
+Requires-Python: >=3.10
+Requires-Dist: hidapi
+Dynamic: author
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
